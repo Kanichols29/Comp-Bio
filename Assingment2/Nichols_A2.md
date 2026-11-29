@@ -448,3 +448,93 @@ Finally, I printed the student IDs, numerical final grades, and corresponding le
 | 16 | 84.84364 | B |
 
 The function successfully assigned a letter grade to all 16 students based on their calculated final grades and the grading scale provided in the assignment.
+
+
+## Question 3: Parallelize that!
+
+### A.
+
+I connected to the VT VPN and logged into TinkerCliffs using SSH.
+
+```bash
+ssh kanichols29@tinkercliffs1.arc.vt.edu
+```
+
+I navigated to the required directory and viewed its contents.
+
+```bash
+cd /scratch/marquezlab/BIOL2214/
+ls
+```
+
+### B.
+
+I created a folder with my name and navigated into it.
+
+```bash
+mkdir KaitlynNichols
+cd KaitlynNichols
+pwd
+```
+
+### C.
+
+I viewed the script and verified that SampleList.txt contained 58 accession numbers.
+
+```bash
+cat ../download_clean_qc.sh
+cat ../SampleList.txt
+wc -l ../SampleList.txt
+```
+
+I first tested one accession to make sure the script worked correctly, requesting 2 CPUs and 8 GB of memory.
+
+```bash
+for sample in `head -n 1 ../SampleList.txt`;
+do
+    sbatch --account=biol2214 --cpus-per-task=2 --mem=8G --export=ALL,sample=$sample ../download_clean_qc.sh
+done
+```
+
+After confirming that the first sample produced the required files, I submitted the remaining 57 jobs using a loop.
+
+```bash
+for sample in `tail -n 57 ../SampleList.txt`;
+do
+    sbatch --account=biol2214 --cpus-per-task=2 --mem=8G --export=ALL,sample=$sample ../download_clean_qc.sh
+done
+```
+
+I monitored the progress of my jobs using:
+
+```bash
+squeue -u kanichols29
+```
+
+Once there were no running or pending jobs remaining, I verified the output files by counting each file type.
+
+```bash
+ls *.html | wc -l
+ls *.fastq.gz | wc -l
+ls *.zip | wc -l
+ls *.log | wc -l
+ls -d SRR*/ | wc -l
+```
+
+**Results:**
+
+| File type | Expected | Actual |
+|---|---:|---:|
+| HTML files | 116 | 116 |
+| FASTQ.GZ files | 116 | 116 |
+| ZIP files | 116 | 116 |
+| Log files | 58 | 58 |
+| Sample folders | 58 | 58 |
+
+**Screenshot of verification:**
+
+
+<img width="616" height="169" alt="Screenshot 2026-11-29 at 3 40 12 PM" src="https://github.com/user-attachments/assets/4ce4a8b9-e060-4191-a318-3630289cb33b" />
+
+
+All file counts matched the expected results for the 58 accession numbers. I left all the generated files in my folder, `/scratch/marquezlab/BIOL2214/KaitlynNichols`, for grading.
