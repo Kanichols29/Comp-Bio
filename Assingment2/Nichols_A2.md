@@ -121,8 +121,6 @@ For this question, I used the grading percentages listed in the course syllabus 
 - Peer Grading: 15%
 - Final Project: 30%
 
-The equation provided in the assignment appears to switch the weights for the practicals and final project. I followed the percentages listed in the syllabus.
-
 The final project grade consists of four components:
 
 - Project Topic: 5%
